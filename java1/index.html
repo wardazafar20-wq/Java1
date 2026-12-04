@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Assignment</title>
+
+   <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    h2 {
+        margin-top: 25px;
+    }
+
+    input {
+        margin: 5px;
+        padding: 5px;
+    }
+    button {
+        padding: 5px 10px;
+        margin: 5px;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>JavaScript Assignment</h1>
+    <div class="task">
+        <h2>1. Age to Days Converter</h2>
+
+        <label>Enter your age in years:</label>
+        <input type="number" id="age">
+
+        <button onclick="ageToDays()">Convert</button>
+
+        <p id="ageResult" class="result">Result:</p>
+
+    </div>
+    <div class="task">
+
+        <h2>2. Hours to Seconds Converter</h2>
+
+        <label>Enter hours:</label>
+        <input type="number" id="hours">
+
+        <button onclick="hoursToSeconds()">Convert</button>
+
+        <p id="hoursResult" class="result">Result:</p>
+
+    </div>
+    <div class="task">
+        <h2>3. Find the Next Number</h2>
+        <h3>Scenario 1: Find next number in an array</h3>
+        <p>Array: [10, 20, 30, 40, 50]</p>
+        <label>Enter a number:</label>
+        <input type="number" id="arrayNumber">
+        <button onclick="findArrayNext()">Find Next</button>
+        <p id="arrayResult" class="result">Result:</p>
+        <hr>
+        <h3>Scenario 2: Find next integer or float</h3>
+        <label>Enter a number:</label>
+        <input type="number" step="any" id="singleNumber">
+        <button onclick="findNext()">Find Next</button>
+        <p id="nextResult" class="result">Result:</p>
+
+    </div>
+    <div class="task">
+
+        <h2>4. Capitalize First Letter of Name</h2>
+
+        <label>Enter your name in lowercase:</label>
+        <input type="text" id="userName">
+
+        <button onclick="capitalizeName()">Display Name</button>
+
+        <p id="nameResult" class="result">Result:</p>
+
+    </div>
+
+
+    <div class="task">
+
+        <h2>5. BMI Calculator</h2>
+
+        <label>Enter your weight in kg:</label>
+        <input type="number" id="weight" step="any">
+
+        <br>
+
+        <label>Enter your height in meters:</label>
+        <input type="number" id="height" step="any">
+
+        <br>
+
+        <button onclick="calculateBMI()">Calculate BMI</button>
+
+        <p id="bmiResult" class="result">Result:</p>
+
+    </div>
+
+
+    <div class="task">
+
+        <h2>6. First and Last Element of Random Array</h2>
+
+        <button onclick="generateArray()">Generate Array</button>
+
+        <p id="arrayDisplay" class="result">Array:</p>
+
+        <p id="firstLast" class="result">Result:</p>
+
+    </div>
+
+
+    <div class="task">
+
+        <h2>7. Addition Using Event Handling</h2>
+
+        <label>Enter First Number:</label>
+        <input type="text" id="firstNumber">
+
+        <br>
+
+        <label>Enter Second Number:</label>
+        <input type="text" id="secondNumber">
+
+        <br>
+
+        <label>Result:</label>
+        <input type="text" id="sumResult" readonly>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function ageToDays() {
+
+        let age = Number(document.getElementById("age").value);
+
+        if (document.getElementById("age").value === "" || age < 0) {
+            document.getElementById("ageResult").innerText = "Enter a valid age";
+            return;
+        }
+
+        let days = age * 365;
+
+        document.getElementById("ageResult").innerText = "Days: " + days;
+
+    }
+
+
+    function hoursToSeconds() {
+
+        let hours = Number(document.getElementById("hours").value);
+
+        if (document.getElementById("hours").value === "" || hours < 0) {
+            document.getElementById("hoursResult").innerText = "Enter valid hours";
+            return;
+        }
+
+        let seconds = hours * 60 * 60;
+
+        document.getElementById("hoursResult").innerText = "Seconds: " + seconds;
+
+    }
+
+
+    let numbers = [10, 20, 30, 40, 50];
+
+    function findArrayNext() {
+
+        let value = Number(document.getElementById("arrayNumber").value);
+
+        if (document.getElementById("arrayNumber").value === "") {
+            document.getElementById("arrayResult").innerText = "Enter a number";
+            return;
+        }
+
+        let index = numbers.indexOf(value);
+
+        if (index === -1) {
+            document.getElementById("arrayResult").innerText = "Number not found";
+        }
+        else if (index === numbers.length - 1) {
+            document.getElementById("arrayResult").innerText = "No next number";
+        }
+        else {
+            document.getElementById("arrayResult").innerText = "Next number: " + numbers[index + 1];
+        }
+
+    }
+
+
+    function findNext() {
+
+        let value = document.getElementById("singleNumber").value;
+        let number = Number(value);
+
+        if (value === "") {
+            document.getElementById("nextResult").innerText = "Enter a number";
+            return;
+        }
+
+        let nextNumber;
+
+        if (Number.isInteger(number)) {
+            nextNumber = number + 1;
+        }
+        else {
+            nextNumber = number + 0.1;
+        }
+
+        document.getElementById("nextResult").innerText = "Next number: " + nextNumber;
+
+    }
+
+
+    function capitalizeName() {
+
+        let name = document.getElementById("userName").value;
+
+        if (name.trim() === "") {
+            document.getElementById("nameResult").innerText = "Enter your name";
+            return;
+        }
+
+        if (name !== name.toLowerCase()) {
+            document.getElementById("nameResult").innerText = "Enter name in lowercase";
+            return;
+        }
+
+        let result = name.charAt(0).toUpperCase() + name.slice(1);
+
+        document.getElementById("nameResult").innerText = result;
+
+    }
+
+
+    function calculateBMI() {
+
+        let weight = Number(document.getElementById("weight").value);
+        let height = Number(document.getElementById("height").value);
+
+        if (document.getElementById("weight").value === "" ||
+            document.getElementById("height").value === "" ||
+            weight <= 0 || height <= 0) {
+
+            document.getElementById("bmiResult").innerText = "Enter valid weight and height";
+            return;
+        }
+
+        let bmi = weight / (height * height);
+
+        document.getElementById("bmiResult").innerText = "Your BMI is: " + bmi.toFixed(2);
+
+    }
+
+
+    function generateArray() {
+
+        let randomNumbers = [];
+
+        for (let i = 0; i < 5; i++) {
+
+            let randomNumber = Math.floor(Math.random() * 100) + 1;
+
+            randomNumbers.push(randomNumber);
+
+        }
+
+        let first = randomNumbers[0];
+
+        let last = randomNumbers[randomNumbers.length - 1];
+
+        document.getElementById("arrayDisplay").innerText = "Array: " + randomNumbers;
+
+        document.getElementById("firstLast").innerText =
+            "First Element: " + first + " | Last Element: " + last;
+
+    }
+
+    let firstInput = document.getElementById("firstNumber");
+    let secondInput = document.getElementById("secondNumber");
+
+    let resultInput = document.getElementById("sumResult");
+
+    function addNumbers() {
+
+        let first = parseInt(firstInput.value);
+
+        let second = parseInt(secondInput.value);
+
+        let sum = first + second;
+
+        resultInput.value = sum;
+
+    }
+    firstInput.addEventListener("input", addNumbers);
+
+    secondInput.addEventListener("input", addNumbers);
+
+</script>
+</body>
+</html>
